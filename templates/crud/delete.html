@@ -1,0 +1,15 @@
+{% extends 'news/base.html' %}
+{% load static %}
+
+{% block content %}
+<br>
+    <center><h2>TAHRIRLASH</h2></center>
+    <form  method="post" enctype="multipart/form-data">{% csrf_token %}
+        {{ form.as_p }}
+        <h3>Rostan ham shu malumotni ochirmoqchimisiz <br> <br> <mark>{{salom.title}}</mark> </h3>
+        <br>
+        <button style="margin-bottom: 30px;background-color: red; color: white;border: none;font-weight: bold;" type="submit">O'chirmoq</button>
+        <br>
+
+    </form>
+{% endblock content %}
