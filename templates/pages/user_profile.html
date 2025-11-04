@@ -1,0 +1,15 @@
+{% extends 'news/base.html' %}
+{% load static %}
+
+{% block content %}
+<div style="margin-left: 30px">
+<h1>SIZNING MA`LUMOTLARINGIZ 👤</h1>
+<label>username</label> <input value="{{ user.username }}" readonly placeholder="to`ldirilmagan" ><br>
+<label>email</label> <input value="{{ user.email }}" readonly placeholder="to`ldirilmagan"><br>
+<label>ismingiz</label> <input value="{{ user.first_name }}" readonly placeholder="to`ldirilmagan"><br>
+<label>familiyangiz</label> <input value="{{ user.last_name }}" readonly placeholder="to`ldirilmagan"><br><br>
+<button style="border: 2px solid red"><a href="{% url 'password_change' %}">Parolni o'zgartirish</a></button>
+
+</div>
+
+{% endblock content %}
