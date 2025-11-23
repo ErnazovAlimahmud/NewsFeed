@@ -78,7 +78,7 @@
                         {% for category in categories %}
                                     <li><a href="{% url 'category_news' category.name %}">{{ category.name }}</a></li>
                             {% endfor %}
-                        <li><a href="pages/contact.html">Contact Us</a></li>
+                        <li><a href="{% url 'contact_us' %}">Contact Us</a></li>
                         <li><a href="pages/404.html">404 Page</a></li>
                     </ul>
                 </div>
@@ -90,8 +90,18 @@
                     <div class="latest_newsarea"> <span>Barcha yangiliklar</span>
                         <ul id="ticker01" class="news_sticker">
                             {% for new in news %}
-                            <li><a href="#"><img src="{% static 'images/news_thumbnail3.jpg' %}" alt="">{{ new.title | truncatewords:5 }}</a></li>
+                                <li>
+                                    <a href="{% url 'detail' new.slug %}">
+                                        {% if new.image %}
+                                            <img src="{{ new.image.url }}" alt="{{ new.title }}">
+                                        {% else %}
+                                            <img src="{% static 'images/logo.jpg' %}" alt="{{ new.title }}">
+                                        {% endif %}
+                                        {{ new.title|truncatewords:5 }}
+                                    </a>
+                                </li>
                             {% endfor %}
+
                         </ul>
                         <div class="social_area">
                             <ul class="social_nav">

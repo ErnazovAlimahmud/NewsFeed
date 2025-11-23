@@ -22,13 +22,13 @@ class News(models.Model):
     title = models.CharField(max_length=512)
     slug = models.SlugField()
     body = models.TextField()
-    image = models.ImageField(upload_to='news/images/', null=True, blank=True)
+    image = models.ImageField(upload_to='news/images/', null=True, blank=True, default='news/images/cs.jpg')
     video = models.FileField(upload_to='news/videos/', null=True, blank=True)
     category = models.ForeignKey(Category, on_delete=models.CASCADE)
     published_at = models.DateTimeField(default=timezone.now)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-    status = models.CharField(choices=Status.choices, default=Status.Draft)
+    status = models.CharField(max_length=2, choices=Status.choices, default=Status.Draft)
 
     class Meta:
         ordering = ["-published_at"]
